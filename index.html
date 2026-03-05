@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tic Tac Toe Setup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Tic Tac Toe</h1>
+
+<div class="player-setup">
+
+<h2>Enter Player Details</h2>
+
+<label>Game Mode</label>
+<select id="mode">
+<option value="pvp">Player vs Player</option>
+<option value="ai">Player vs Computer</option>
+</select>
+
+<br><br>
+
+<input type="text" id="playerXName" placeholder="Player X Name">
+
+<input type="file" id="playerXImg">
+
+<br><br>
+
+<input type="text" id="playerOName" placeholder="Player O Name">
+
+<input type="file" id="playerOImg">
+
+<br><br>
+
+<button onclick="startGame()">Start Game</button>
+
+</div>
+
+<script>
+
+function startGame(){
+
+let data={
+mode:document.getElementById("mode").value,
+xName:document.getElementById("playerXName").value || "Player X",
+oName:document.getElementById("playerOName").value || "Player O"
+}
+
+localStorage.setItem("gameData",JSON.stringify(data))
+
+window.location.href="game.html"
+
+}
+
+</script>
+
+</body>
+</html>
